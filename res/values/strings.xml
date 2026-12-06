@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PulseT</string>
+    <string name="credit">made by thetanmaygupta</string>
+    <string name="tagline">feel every beat</string>
+    <!--
+      The label printed next to the version pill on the Welcome screen.
+
+      It was "Pilot Edition", the working name this build carried while it was
+      private. The volume is a release now, so the Welcome screen says what it
+      is: the codename. The version pill beside it supplies the number, so the
+      two elements together read "Apricot   v1.0" rather than repeating "1.0"
+      twice in the same row.
+    -->
+    <string name="edition">Brownie</string>
+    <!--
+      The release codename. Version numbers are read from the package manager
+      (so they can never drift from the manifest), and the codename comes from
+      here, so "1.2 · Brownie" is spelled exactly once and every surface that
+      shows it — the Welcome pill, the profile footer, Settings · About — paints
+      the same string. Bumping a release is then two edits: the manifest and
+      this line.
+    -->
+    <string name="codename">Brownie</string>
+</resources>

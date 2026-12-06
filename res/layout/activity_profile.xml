@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The in-app developer profile. Same dark OLED surface as the rest of the app
+  (@color/bg), built entirely from framework views.
+
+  Structure: a fixed header row, then a weighted ScrollView for the cards. The
+  header takes the status-bar inset and the scroll content takes the
+  navigation-bar inset (both applied in ProfileActivity), so the page works
+  edge-to-edge without the top heading colliding with the clock or the last card
+  hiding behind the gesture bar.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/profileRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <!--
+      Classic header: a circular back button, then "Profile".
+
+      This replaces the role-line title introduced last round. The role now
+      lives inside the hero card as a capsule pill, which is where it belongs on
+      a profile screen — it describes the person, not the page. The back button
+      is the affordance this screen was missing: it was reachable only by the
+      system gesture, which is invisible to anyone who does not use it.
+    -->
+    <LinearLayout
+        android:id="@+id/profileHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingTop="10dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="8dp">
+
+        <FrameLayout
+            android:id="@+id/profileBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_circle_1c"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="17dp"
+                android:layout_height="17dp"
+                android:layout_gravity="center"
+                android:contentDescription="Back"
+                android:src="@drawable/ic_chevron_left"
+                android:tint="@color/text" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:fontFamily="sans-serif"
+            android:text="Profile"
+            android:textColor="@color/text"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!--  scrollable body  -->
+    <ScrollView
+        android:id="@+id/profileScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="24dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!--  hero card  -->
+            <LinearLayout
+                android:id="@+id/heroCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_profile_hero"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingLeft="18dp"
+                android:paddingTop="22dp"
+                android:paddingRight="18dp"
+                android:paddingBottom="22dp">
+
+                <!--
+                  The role capsule, centred in the hero card.
+
+                  Round Y item 8 raised this from 10sp regular to 11sp bold in
+                  #E6E6EC. At 10sp the tracking carried the label and the letters
+                  themselves were too thin to read as a role; at 11sp bold the
+                  weight does that job, so the label still reads as a single
+                  object and now reads as a statement. Tracking stays at 0.12em —
+                  uppercase at any size below 12sp needs it.
+
+                  It is centred by layout_gravity on the parent, not by this
+                  view's own gravity, so the hero card's column stays the thing
+                  that decides where the pill sits.
+                -->
+                <TextView
+                    android:id="@+id/rolePill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_role_pill_soft"
+                    android:fontFamily="sans-serif"
+                    android:letterSpacing="0.12"
+                    android:paddingLeft="12dp"
+                    android:paddingTop="5dp"
+                    android:paddingRight="12dp"
+                    android:paddingBottom="5dp"
+                    android:text="INDIA \u2022 ANDROID ENTHUSIAST"
+                    android:textColor="#FFE6E6EC"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <!-- avatar: 88dp accent ring wrapping an 82dp circular photo -->
+                <FrameLayout
+                    android:id="@+id/avatarRing"
+                    android:layout_width="88dp"
+                    android:layout_height="88dp"
+                    android:layout_marginTop="14dp">
+
+                    <ImageView
+                        android:id="@+id/avatar"
+                        android:layout_width="82dp"
+                        android:layout_height="82dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Developer photo"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/developer_avatar" />
+                </FrameLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="@font/jost"
+                    android:text="Tanmay Gupta"
+                    android:textColor="@color/text"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/handle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/jost"
+                    android:text="@thetanmaygupta"
+                    android:textColor="@color/accent"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:text="Kernel &amp; Android Apps"
+                    android:textColor="#FFB8B8C4"
+                    android:textSize="13sp" />
+
+                <!-- skill pills -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:baselineAligned="false"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/ProfileSkillPill"
+                        android:text="Java" />
+
+                    <TextView
+                        style="@style/ProfileSkillPill"
+                        android:text="Kotlin" />
+
+                    <TextView
+                        style="@style/ProfileSkillPill"
+                        android:text="Custom ROMs" />
+
+                    <TextView
+                        style="@style/ProfileSkillPill"
+                        android:text="Linux" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!--  highlights  -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="9dp"
+                android:fontFamily="@font/jost"
+                android:letterSpacing="0.14"
+                android:text="HIGHLIGHTS"
+                android:textColor="@color/text3"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_profile_card"
+                android:orientation="vertical"
+                android:paddingLeft="16dp"
+                android:paddingTop="16dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/jost"
+                    android:text="PulseT Project"
+                    android:textColor="@color/text"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/jost"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Developer of PulseT Project — built in Java &amp; native Android SDK."
+                    android:textColor="@color/text2"
+                    android:textSize="12.5sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="#14FFFFFF" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/jost"
+                    android:text="Custom ROM &amp; Kernel Development"
+                    android:textColor="@color/text"
+                    android:textSize="14.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/jost"
+                    android:lineSpacingExtra="3dp"
+                    android:text="Custom Android ROM Developer, Kernel Trees &amp; Recoveries on XDA (Poco M4 5G, Redmi 3S Prime, Asus Max Pro M1, Redmi 12 5G, Poco F7)."
+                    android:textColor="@color/text2"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+            <!--  connect  -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="4dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="9dp"
+                android:fontFamily="@font/jost"
+                android:letterSpacing="0.14"
+                android:text="CONNECT"
+                android:textColor="@color/text3"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_profile_card"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/rowWebsite"
+                    style="@style/ProfileLinkRow">
+
+                    <TextView
+                        style="@style/ProfileLinkLabel"
+                        android:text="Portfolio Website" />
+
+                    <ImageView
+                        style="@style/ProfileLinkChevron" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginLeft="16dp"
+                    android:background="#14FFFFFF" />
+
+                <LinearLayout
+                    android:id="@+id/rowGithub"
+                    style="@style/ProfileLinkRow">
+
+                    <TextView
+                        style="@style/ProfileLinkLabel"
+                        android:text="GitHub" />
+
+                    <ImageView
+                        style="@style/ProfileLinkChevron" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!--
+              The version is set in ProfilePage.onCreate() from the package
+              manager, not written here. It used to be the literal "v3.1", which
+              meant this line stayed at 3.1 through the 3.2 release — the only
+              place in the app that lied about its own version. A TextView with
+              an id and no android:text keeps the same layout and cannot drift.
+            -->
+            <TextView
+                android:id="@+id/profileVersion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="@font/jost"
+                android:gravity="center"
+                android:textColor="@color/text3"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

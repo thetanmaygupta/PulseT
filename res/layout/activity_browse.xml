@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:foreground="@null">
+
+    <!--
+      No stroke, no elevation, no foreground.
+
+      A 1dp band across the very top of this page is window decoration, not a
+      child: the root is a plain FrameLayout on a solid @color/bg, and the only
+      other candidates are the ListView/GridView's own top edge and the
+      framework's content overlay — which the theme pins to @null. Stating
+      foreground="@null" on the root makes the intent explicit so a later edit
+      cannot reintroduce a divider here by accident. The same two guards are on
+      the Settings and Library roots.
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:foreground="@null"
+        android:orientation="vertical"
+        android:paddingTop="8dp"
+        android:paddingBottom="10dp">
+
+        <!-- header: back · (art) · title/sub · close
+             No layout_marginTop: the status-bar inset arrives at runtime from
+             MainActivity (see BrowsePage.applyInsets) and already carries the
+             8dp gap. A fixed margin here stacked on top of it and pushed the
+             back chevron far too low. -->
+        <LinearLayout
+            android:id="@+id/browseHeaderRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp">
+
+            <FrameLayout
+                android:id="@+id/browseBack"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_circle_glass">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Back"
+                    android:src="@drawable/ic_chevron_left"
+                    android:tint="@color/text" />
+            </FrameLayout>
+
+            <!--
+              No section icon beside the back chevron.
+
+              A 34dp vinyl/album disc used to sit here on the track-detail
+              screens, which made "< Awarapan 2" the only header in the app with
+              a third element between the chevron and the title. Library, Profile
+              and Settings all go chevron-then-title, so this matches them.
+            -->
+
+            <!--
+              12dp clears the action buttons.
+
+              The title column is weighted, so it already stops where the buttons
+              begin — but the text ran right up to that edge, and a long album or
+              playlist name ("Ae Dil Hai Mushkil (Deluxe Edition)") ellipsised
+              flush against the search circle, reading as clipped rather than
+              shortened. The gap is on the COLUMN, not on the two TextViews, so
+              the subtitle inherits the same right edge and the two stay aligned.
+            -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!--
+                  ellipsize="end", not "marquee".
+
+                  A marquee needs scrollHorizontally and a title that is allowed
+                  to be wider than its box. "Namit Malhotra's Ramayana [HINDI]"
+                  is not, so the marquee never starts and the TextView is left
+                  to clip the string itself — and a mid-word clip lands on the
+                  two dots of the elision it drew, which is the "Ramay.." double
+                  period the user saw. A single ellipsis is what a single-line
+                  heading wants anyway: it is read at a glance, not waited on.
+                -->
+                <TextView
+                    android:id="@+id/browseTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:text="Albums"
+                    android:textColor="@color/text"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/browseSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@color/text3"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <!-- Search now owns the far-right slot the sort button used to
+                 hold. marginEnd keeps the circle a full 16dp clear of the
+                 screen edge, so it cannot be clipped by the window. -->
+            <!-- Shown only on the Playlists screen (see BrowseActivity.onCreate).
+                 10dp of space between it and the search circle, as specified. -->
+            <FrameLayout
+                android:id="@+id/browseAddBtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/bg_circle_plus"
+                android:contentDescription="Add playlist"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Add playlist"
+                    android:src="@drawable/ic_plus"
+                    android:tint="@color/text" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/browseSearchBtn"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_marginLeft="8dp"
+                android:layout_marginEnd="16dp"
+                android:background="@drawable/bg_circle_glass">
+
+                <ImageView
+                    android:layout_width="17dp"
+                    android:layout_height="17dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Search"
+                    android:src="@drawable/ic_search"
+                    android:tint="@color/text" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/browseModeSwitcherSlot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="16dp"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/browseOnlineSlot"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:visibility="gone" />
+
+        <EditText
+            android:id="@+id/browseSearch"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginLeft="16dp"
+            android:layout_marginTop="6dp"
+            android:layout_marginRight="16dp"
+            android:background="@drawable/bg_search"
+            android:fontFamily="@font/jost"
+            android:hint="Search"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:singleLine="true"
+            android:textColor="@color/text"
+            android:textColorHint="@color/text3"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!--
+          The user-playlist empty state.
+
+          Sits between the header and the list so it is centred in the canvas the
+          list would have occupied, not offset by the dock. Shown only for a user
+          playlist with nothing in it — every other empty screen keeps the plain
+          browseEmpty line, which is a caption rather than an invitation because
+          there is nothing the person can add at that level.
+        -->
+        <LinearLayout
+            android:id="@+id/emptyPlaylist"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:alpha="0.28"
+                android:contentDescription="No songs yet"
+                android:src="@drawable/ic_note"
+                android:tint="@color/text" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:fontFamily="@font/jost"
+                android:text="No songs yet"
+                android:textColor="@color/text2"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/emptyPlaylistAdd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:background="@drawable/bg_pill_accent"
+                android:fontFamily="@font/jost"
+                android:gravity="center"
+                android:paddingLeft="22dp"
+                android:paddingTop="12dp"
+                android:paddingRight="22dp"
+                android:paddingBottom="12dp"
+                android:text="+ Add songs"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/browseEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="60dp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:text="Nothing here yet"
+            android:textColor="@color/text3"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <!-- single-column list: tracks, folders, genres -->
+        <!--
+          The bottom padding is NOT declared here any more.
+
+          It used to be 132dp — 48dp capsule + 8dp lift + 8dp margin + 68dp of
+          clearance — computed as if the mini player floated OVER this page. It
+          does not: pageSlot, miniDock and bottomNav are three weighted/margin'd
+          siblings in one vertical column, so the framework already ends this
+          page above the capsule. The 132dp therefore reserved a band of empty
+          canvas INSIDE an already-shortened list, and the last card stopped a
+          thumb's width above the mini player with nothing in the gap.
+
+          BrowsePage.applyDockClearance() now writes the value at runtime: a
+          readable tail when the capsule and dock are below the page, and a
+          shorter one when the page is the bottom-most thing on screen.
+          clipToPadding stays false so rows stay visible as they scroll out.
+        -->
+        <ListView
+            android:id="@+id/browseList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="@dimen/browse_tail"
+            android:animationCache="false"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:scrollingCache="false"
+            android:scrollbars="none" />
+
+        <!-- 2-column card grid: albums, artists and genres all use it -->
+        <GridView
+            android:id="@+id/browseGrid"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:horizontalSpacing="14dp"
+            android:numColumns="2"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="@dimen/browse_tail"
+            android:animationCache="false"
+            android:scrollingCache="false"
+            android:scrollbars="none"
+            android:stretchMode="columnWidth"
+            android:verticalSpacing="14dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!--
+      The ghost mini player that used to live here is gone.
+
+      It declared its own dock frame — the same view id MainActivity uses for
+      shared dock — so findViewById() in the host could resolve to this one
+      depending on tree order, and the page rendered a blank card that was never
+      bound to the service. MainActivity's single miniDock now sits directly
+      below pageSlot and shows the live card on every browse screen.
+    -->
+</FrameLayout>

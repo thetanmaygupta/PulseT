@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Night qualifier.
+
+  This file deliberately defines NO theme of its own.
+
+  An earlier revision redefined Theme.PulseT here. That made the four themes
+  impossible to keep consistent: under night mode the dark values silently
+  replaced whatever the user had picked, and "Light" could not be Light at
+  night. Theme choice belongs to the user; only "System" consults the night
+  qualifier, and it does that in ThemeManager.resolved().
+
+  The splash keeps a dark window background so the very first frame is not a
+  white flash, and it points at a concrete @color/ for the reason documented
+  in values/themes.xml.
+-->
+<resources>
+    <style name="Theme.PulseT.Splash" parent="Theme.PulseT">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+</resources>

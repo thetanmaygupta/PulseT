@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Wired IEM, 1.8dp stroked.
+
+  Replaces a solid filled headphone silhouette. The filled version sat at the
+  same visual weight as the speaker beside it, so a glance could not tell a
+  headphone route from the phone speaker; an outline is lighter than a fill at
+  the same size and reads as "something is plugged in".
+
+  Shape: a headband arc with two earbuds hanging off it and the cable dropping
+  from the left bud — an IEM, not over-ears, because the wired route on a phone
+  is a 3.5mm IEM far more often than a full-size headphone. Centred in an
+  18-unit box so the 1.8dp stroke does not clip at the viewport edge.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- the headband -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M5.2,13.4 L5.2,10.4 C5.2,6.6 8.3,3.6 12,3.6 C15.7,3.6 18.8,6.6 18.8,10.4 L18.8,13.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+
+    <!-- the two buds -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M5.2,13.0 L5.2,16.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M18.8,13.0 L18.8,16.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="2" />
+
+    <!-- the cable, off the left bud -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M5.2,16.4 C5.2,18.6 7.0,19.6 8.6,20.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2" />
+</vector>

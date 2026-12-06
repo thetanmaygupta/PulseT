@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Updates: the pastel update mark.
+
+  One open arc with an arrowhead, 2dp round-capped, at the weight the brief asks
+  for rather than the 1.8dp the stroked family uses at 24dp — this one renders at
+  18dp inside the indigo badge, where a 1.8dp stroke thins to a hairline and the
+  arc stops reading as a circle.
+
+  Unfilled and single-hue (#FFFFFF) so the row's own colour filter decides the
+  ink; the Updates badge filters it to #B4B8FF. A vector with the lavender baked
+  in could not be re-tinted, and the same mark is used on the About card.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- the circle, open at the top-right where the arrowhead sits -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M20.1,9.2 A8.6,8.6 0 1 0 20.4,13.6" />
+
+    <!-- the arrowhead: two strokes meeting at the arc's end -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20.3,5.1 L20.3,9.6 L15.8,9.6" />
+</vector>

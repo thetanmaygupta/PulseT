@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Settings · Library: an open folder, stroked, with the accent tint coming
+  from the badge behind it.
+  Same 1.8dp stroke, round caps and unclosed geometry as ic_nav_library.xml and
+  ic_eq.xml, so a badge in Settings carries the same weight as the dock.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M3.6,8.2a2,2 0 0,1 2,-2h3.1a1.6,1.6 0 0,1 1.15,0.48l1.1,1.12h6.35a2,2 0 0,1 2,2v6.4a2,2 0 0,1 -2,2H5.6a2,2 0 0,1 -2,-2z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M3.6,10.2h16.8" />
+</vector>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Two-layer progress bar for the docked mini player.
+
+  The track is a hairline of white at 12% so the bar is visible even at 0%
+  (otherwise a paused track looks like it has no progress bar at all). The
+  progress layer is a solid capsule; its colour is overwritten at runtime with
+  the user's accent via setProgressTintList, so the accent never has to be baked
+  into a drawable.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <solid android:color="#1FFFFFFF" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <solid android:color="@color/accent" />
+                <corners android:radius="2dp" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

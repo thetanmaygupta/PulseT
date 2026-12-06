@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The per-song audio spec capsule: "FLAC · 24-BIT · 48 KHZ · 1720 KBPS".
+
+  999dp is the documented way to ask for a fully rounded capsule in a <shape>
+  drawable — the radius is clamped to half the shorter side, so 999 is simply
+  "as round as this box allows" and adapts to one line or two.
+
+  The fill is deliberately almost nothing (#14FFFFFF is 8% white): the pill
+  should read as a crisp WHITE OUTLINE around bold white text, not as a grey
+  box, so the eye goes to the numbers rather than the container.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#14FFFFFF" />
+    <stroke
+        android:width="1dp"
+        android:color="#CCFFFFFF" />
+    <corners android:radius="999dp" />
+</shape>

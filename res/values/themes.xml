@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Design tokens shared by all four themes.
+
+      Two rules hold in this file and must keep holding:
+
+      1. Every value is a concrete resource or a #AARRGGBB literal. No theme
+         attribute is ever given another attribute reference as its value.
+
+      2. Framework window attributes (android:windowBackground,
+         android:colorBackground, android:statusBarColor,
+         android:navigationBarColor) point at @color/ entries that are
+         themselves concrete.
+
+      Both exist because Activity.onApplyThemeResource resolves those framework
+      attributes with TypedArray.getColor(). A value that is an attribute
+      reference (TypedValue type 0x2) cannot be coerced to a colour and throws
+      UnsupportedOperationException: "Failed to resolve attribute at index 0",
+      during setTheme() — i.e. before onCreate(), so the app never starts.
+    -->
+    <style name="Theme.PulseT.Base" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:fontFamily">@font/jost</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text2</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
+        <!-- API 35+ only; ignored on older versions -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+
+        <!--
+          No 1dp hairline at y = 0.
+
+          Three things were stacking up here. Material's default colorPrimaryDark
+          is a mid grey, and with windowDrawsSystemBarBackgrounds on plus a
+          transparent statusBarColor the framework still renders a 1dp strip of
+          that grey at the very top of the window — visible as a thin line right
+          above the clock. Pinning colorPrimary/colorPrimaryDark to the canvas
+          colour removes the source colour; windowContentOverlay eliminates the
+          content-overlay slot entirely; and windowActionModeOverlay stops the
+          action-mode scrim from putting one back.
+
+          Card, sheet and dock rims are unaffected: those are setStroke() on
+          GradientDrawables inside the layout, not window decoration.
+        -->
+        <item name="android:colorPrimary">@color/bg</item>
+        <item name="android:colorPrimaryDark">@color/bg</item>
+        <!--
+          colorAccent is left at the token, but colorEdgeEffect is pinned too:
+          the overscroll glow is drawn along the EDGE of a scrolling container,
+          which at y = 0 is the top of the window, and its default is a light
+          grey on Material's dark theme. Pinned to the canvas, so an overscroll
+          at the top of any list cannot draw a pale band that reads as a hairline.
+        -->
+        <item name="android:colorEdgeEffect">@color/bg</item>
+        <item name="android:colorControlActivated">@color/accent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowActionModeOverlay">true</item>
+
+        <!-- Surface tokens. Dark values; the themes below override them. -->
+        <item name="colorBg">@color/bg</item>
+        <item name="colorCard">@color/card</item>
+        <item name="colorCard2">@color/card2</item>
+        <item name="colorText">@color/text</item>
+        <item name="colorText2">@color/text2</item>
+        <item name="colorText3">@color/text3</item>
+        <item name="colorOnAccent">@color/on_accent</item>
+        <item name="colorStroke">@color/stroke</item>
+        <item name="colorDock">@color/dock</item>
+        <item name="colorSheet">@color/sheet</item>
+        <item name="colorSubtext">@color/text2</item>
+        <item name="colorBorder">@color/stroke</item>
+        <item name="isGlass">false</item>
+        <item name="isLightTheme">false</item>
+    </style>
+
+    <!-- ============================================================ DARK -->
+    <style name="Theme.PulseT" parent="Theme.PulseT.Base" />
+    <!-- explicit alias, so a caller can name the theme it means -->
+    <style name="Theme.PulseT.Dark" parent="Theme.PulseT.Base" />
+
+    <!--
+      Light, Glass and System are retired (Round V item 3).
+
+      The style names still exist because they are referenced by the manifest
+      and by a couple of defensive code paths, but they are now empty children
+      of the base style: resolving one gives exactly the same palette as Dark.
+      Deleting them outright would be cleaner on paper and riskier in practice —
+      a stale preference value of "Glass" written before this build would then
+      resolve to a missing resource. This way it silently lands on the one
+      palette the app has.
+    -->
+    <style name="Theme.PulseT.Light" parent="Theme.PulseT.Base" />
+    <style name="Theme.PulseT.Glass" parent="Theme.PulseT.Base" />
+    <style name="Theme.PulseT.System" parent="Theme.PulseT.Base" />
+
+</resources>

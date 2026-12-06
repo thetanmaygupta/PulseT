@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The drag handle on the mini-player scrubber.
+
+  10dp because the track is 3dp: bigger than that and the handle dominates a
+  12dp band. The hit area is the whole SeekBar (12dp tall, full width), not the
+  thumb, so a small visible handle still drags comfortably.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <size
+        android:width="10dp"
+        android:height="10dp" />
+    <solid android:color="#FFFFFF" />
+</shape>

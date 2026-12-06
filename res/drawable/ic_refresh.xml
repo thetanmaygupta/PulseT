@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Updates: a circular refresh arrow, monochrome like every other Settings glyph.
+
+  One open arc with an arrowhead at its end — the standard "sync" mark. Drawn at
+  1.8dp round-stroked to match ic_search, ic_plus and ic_queue, and unfilled so
+  the row's own tint decides its colour: the Updates badge tints it with the
+  tile's hue, exactly as the other ABOUT and General rows do. The previous mark
+  was the solid downloadable ic_download, which is a white filled shape and read
+  a size heavier than the stroked icons beside it.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- the circle, open at the top-right where the arrowhead sits -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M20.1,9.2 A8.6,8.6 0 1 0 20.4,13.6" />
+
+    <!-- the arrowhead, two strokes meeting at the arc's end -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20.3,5.1 L20.3,9.6 L15.8,9.6" />
+</vector>

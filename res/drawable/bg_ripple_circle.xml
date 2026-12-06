@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Borderless transport hit target: no fill, no rim, just a circular ripple so a
+  tap still has feedback on the OLED canvas.
+
+  The transport row used to paint a 76dp accent disc under play and translucent
+  discs under the skips. Ripple-only is what makes the glyphs look like they are
+  floating on the page rather than sitting on three buttons.
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#22FFFFFF">
+    <item android:id="@android:id/mask">
+        <shape android:shape="oval">
+            <solid android:color="#FFFFFFFF" />
+        </shape>
+    </item>
+</ripple>

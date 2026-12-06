@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="art_size">250dp</dimen>
+    <!--
+      Mini player cover: a 38dp square in the capsule, decoded at 2x for
+      sharpness. Round Y item 1 shrank the card's thumb from 44dp to 38dp; the
+      decode followed, because a 44dp-target of 88px was then being sampled down
+      to 38dp and the extra four-fifths of every decoded bitmap was thrown away
+      on the UI thread's upload path.
+    -->
+    <dimen name="mini_thumb">76dp</dimen>
+
+    <!--
+      The tail under the last card on a browse list, before runtime adjustment.
+
+      This is the value BrowsePage.applyDockClearance() writes when the mini
+      capsule is NOT below the page, so it is deliberately modest: enough that a
+      final row never reads as jammed against the bottom edge, small enough that
+      it is not a band of empty canvas. When the capsule IS below the page the
+      host writes a larger number — see that method for the arithmetic.
+
+      It went the other way for a long time. The old 132dp assumed the capsule
+      floated over the list, which it never did.
+    -->
+    <dimen name="browse_tail">16dp</dimen>
+</resources>

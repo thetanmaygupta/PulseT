@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Ids generated at runtime.
+
+  The Playing Next header band and the Add songs bar are built in Java rather than
+  inflated, so the pieces that have to be found again later — the cover, the two
+  toggle icons, the search field, the confirm pill — need ids the framework does
+  not have to invent. Declaring them once here keeps findViewById() honest: a
+  typo is a compile error instead of a silent null.
+-->
+<resources>
+    <item name="qpArt" type="id" />
+    <item name="qpFallback" type="id" />
+    <item name="qpTitle" type="id" />
+    <item name="qpSub" type="id" />
+    <item name="qpShuffleIcon" type="id" />
+    <item name="qpRepeatIcon" type="id" />
+    <item name="qpSleepIcon" type="id" />
+
+    <item name="apSearch" type="id" />
+    <item name="apList" type="id" />
+    <item name="apEmpty" type="id" />
+    <item name="apConfirm" type="id" />
+    <item name="apConfirmLabel" type="id" />
+</resources>

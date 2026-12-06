@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Optical centring: a triangle's visual weight sits left of its bounding-box
+     centre, so the bbox here runs 8→17.4 (centre 12.7) rather than the stock
+     8→19 (centre 13.5). Paired with the 2dp nudge on the ImageView in
+     activity_main.xml, ▶ and ❚❚ read as centred on the same vertical axis. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="#FFFFFFFF">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M8,5v14l9.4,-7z"/>
+</vector>

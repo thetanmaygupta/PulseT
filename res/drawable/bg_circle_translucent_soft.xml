@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Slightly fainter disc for the outer two controls (repeat, sleep timer).
+     They sit beside the primary transport pair, so a lighter fill keeps the
+     middle three reading as the main row. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#12FFFFFF" />
+</shape>

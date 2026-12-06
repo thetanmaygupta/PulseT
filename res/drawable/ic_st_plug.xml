@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Settings · Pause when unplugged: over-ear headphones.
+
+  A headband arc, two ear cups, and nothing else — the shape a user reads as
+  "headphones" without decoding it. The previous glyph was a 3.5mm jack, which
+  was accurate about what the feature watches for but read as a cable.
+
+  Same 1.8dp stroke, round caps and open geometry as every other ic_st_* icon,
+  so it carries the same weight as the seven beside it in Settings.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+
+    <!-- headband: a wide arc from cup to cup -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M4.4,15.2v-2.6a7.6,7.6 0 0,1 15.2,0v2.6" />
+
+    <!-- left ear cup -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M4.4,14.6h1.5a1.6,1.6 0 0,1 1.6,1.6v2.4a1.6,1.6 0 0,1 -1.6,1.6h-1.5z" />
+
+    <!-- right ear cup -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M19.6,14.6h-1.5a1.6,1.6 0 0,0 -1.6,1.6v2.4a1.6,1.6 0 0,0 1.6,1.6h1.5z" />
+</vector>

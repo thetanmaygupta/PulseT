@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Queue: three rows and a play triangle, the "list · play" mark.
+
+  Drawn at 22dp ink inside the 24-unit viewport so it optically matches
+  ic_repeat and ic_timer beside it in the transport row — a glyph that filled
+  the box would read a size heavier than its neighbours at the same nominal 22dp.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M4,7.5 L13,7.5" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M4,12 L13,12" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M4,16.5 L13,16.5" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M16.6,8.1 L20.4,12 L16.6,15.9 Z" />
+</vector>

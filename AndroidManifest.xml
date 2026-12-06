@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.pulset.app"
+    android:versionCode="23"
+    android:versionName="1.2">
+
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34" />
+
+    <!--
+      OTA update check, APK download/install & local media permissions:
+      INTERNET + REQUEST_INSTALL_PACKAGES support the in-app GitHub Releases
+      OTA updater and installer; READ_MEDIA_AUDIO / POST_NOTIFICATIONS power
+      local library scanning and playback controls.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!--
+      Bluetooth telemetry: the codec the link negotiated, and the headset's own
+      battery gauge. Read-only, and deliberately no INTERNET alongside them —
+      the point of the readout is that it happens entirely on the handset.
+
+      BLUETOOTH (maxSdkVersion 30) is the legacy grant that covered exactly these
+      calls before Android 12 split the stack into runtime permissions. Capping
+      it at 30 is what keeps a modern phone from showing a dialog for a
+      permission it treats as obsolete: on API 31+ the runtime grant below is
+      the only one that exists.
+
+      BLUETOOTH_CONNECT is a RUNTIME permission on 12+. PulseT never asks for it
+      at launch, because most sessions play through the speaker or a cable and a
+      dialog for a feature that is not in use is exactly the kind of prompt the
+      app otherwise avoids. It is requested the first time a Bluetooth audio
+      device is actually seen on the route (MainActivity.onBluetoothAudioSeen),
+      and if the user declines, BluetoothTelemetry reports nothing and the output
+      line falls back to the device name alone — no error, no dead icon, no
+      repeated asking.
+    -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <application
+        android:allowBackup="true"
+        android:debuggable="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PulseT">
+
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!--
+          Browse, Equalizer, Settings and Profile are no longer activities.
+          They are Pages inside MainActivity's pageSlot (see Page.java), which
+          is what makes tab switching a fade instead of a window transition and
+          lets one mini player and one dock serve every screen.
+
+          MainActivity takes their configChanges: with four pages resident, a
+          rotation must not destroy and rebuild all of them.
+        -->
+
+        <service
+            android:name=".PlayerService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <provider
+            android:name=".UpdateFileProvider"
+            android:authorities="com.pulset.app.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

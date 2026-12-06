@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 48dp header-card cover well, 10dp corners: the queue row's well, one step up
+     so the Playing Next header reads as a card rather than a row. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#201F24" />
+    <corners android:radius="10dp" />
+</shape>

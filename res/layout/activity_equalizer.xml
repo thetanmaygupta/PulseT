@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-screen equalizer: 3 top segment tabs switching a ViewFlipper across
+     Graphic EQ, Tone & Spatial, and Output & Dynamics, with shared Reset/Summary footer. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/eqRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface"
+    android:orientation="vertical"
+    android:paddingLeft="12dp"
+    android:paddingTop="6dp"
+    android:paddingRight="12dp"
+    android:paddingBottom="8dp">
+
+    <ScrollView
+        android:id="@+id/eqScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/eqHeaderRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/eqTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="2dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Equalizer"
+                    android:textColor="@color/text"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 3-segment mode bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="9dp"
+                android:background="@drawable/bg_eq_modebar"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <FrameLayout
+                    android:id="@+id/eqModeGraphic"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/icEqModeGraphic"
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Graphic equalizer"
+                        android:src="@drawable/ic_eq_sliders"
+                        android:tint="@color/text2" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/eqModeTone"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/icEqModeTone"
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Tone and spatial"
+                        android:src="@drawable/ic_eq_tone"
+                        android:tint="@color/text2" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/eqModeLimit"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:id="@+id/icEqModeLimit"
+                        android:layout_width="21dp"
+                        android:layout_height="21dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Output and dynamics"
+                        android:src="@drawable/ic_eq_limit"
+                        android:tint="@color/text2" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <!-- Dedicated panel per top segment tab -->
+            <ViewFlipper
+                android:id="@+id/eqViewFlipper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:measureAllChildren="false">
+
+                <!-- TAB 1: Graphic EQ -->
+                <LinearLayout
+                    android:id="@+id/eqPanelGraphic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="212dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="58dp"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_eq_capsule"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="8dp">
+
+                            <com.pulset.app.BandSlider
+                                android:id="@+id/preampSlider"
+                                android:layout_width="match_parent"
+                                android:layout_height="0dp"
+                                android:layout_weight="1" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:includeFontPadding="false"
+                                android:text="Preamp"
+                                android:textColor="@color/text2"
+                                android:textSize="9.5sp" />
+
+                            <TextView
+                                android:id="@+id/txtPreamp"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:fontFamily="@font/jost"
+                                android:includeFontPadding="false"
+                                android:text="0.0"
+                                android:textColor="@color/text"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/bandBox"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginLeft="9dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_eq_panel"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal"
+                            android:paddingLeft="6dp"
+                            android:paddingTop="10dp"
+                            android:paddingRight="6dp"
+                            android:paddingBottom="6dp" />
+                    </LinearLayout>
+
+                    <com.pulset.app.EqCurveView
+                        android:id="@+id/eqCurve"
+                        android:layout_width="match_parent"
+                        android:layout_height="64dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_eq_panel" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/pillEqu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_eq_pill"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center"
+                            android:minWidth="76dp"
+                            android:paddingLeft="16dp"
+                            android:paddingRight="16dp"
+                            android:text="Equ"
+                            android:textColor="@color/text"
+                            android:textSize="12.5sp" />
+
+                        <TextView
+                            android:id="@+id/pillPreset"
+                            android:layout_width="0dp"
+                            android:layout_height="36dp"
+                            android:layout_marginLeft="9dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_eq_pill"
+                            android:clickable="true"
+                            android:ellipsize="end"
+                            android:focusable="true"
+                            android:fontFamily="@font/jost"
+                            android:gravity="center"
+                            android:maxLines="1"
+                            android:paddingLeft="14dp"
+                            android:paddingRight="14dp"
+                            android:text="Flat"
+                            android:textColor="@color/text"
+                            android:textSize="12.5sp" />
+
+                        <FrameLayout
+                            android:id="@+id/btnEqMore"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_marginLeft="9dp"
+                            android:background="@drawable/bg_eq_dot"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="More equalizer options"
+                                android:src="@drawable/ic_more_horiz"
+                                android:tint="@color/text2" />
+                        </FrameLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- TAB 2: Tone & Spatial -->
+                <LinearLayout
+                    android:id="@+id/eqPanelTone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_eq_panel"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/jost"
+                                android:letterSpacing="0.08"
+                                android:text="TONE SHAPING"
+                                android:textColor="@color/text2"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/pillTone"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:background="@drawable/bg_eq_pill"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:minWidth="68dp"
+                                android:paddingLeft="14dp"
+                                android:paddingRight="14dp"
+                                android:text="Tone"
+                                android:textColor="@color/text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/toneRack"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:baselineAligned="false"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical">
+
+                                <com.pulset.app.Knob
+                                    android:id="@+id/knobBass"
+                                    android:layout_width="104dp"
+                                    android:layout_height="104dp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:includeFontPadding="false"
+                                    android:text="Bass"
+                                    android:textColor="@color/text2"
+                                    android:textSize="11.5sp" />
+
+                                <TextView
+                                    android:id="@+id/txtBass"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="@font/jost"
+                                    android:includeFontPadding="false"
+                                    android:text="0%"
+                                    android:textColor="@color/text"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical">
+
+                                <com.pulset.app.Knob
+                                    android:id="@+id/knobTreble"
+                                    android:layout_width="104dp"
+                                    android:layout_height="104dp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:includeFontPadding="false"
+                                    android:text="Treble"
+                                    android:textColor="@color/text2"
+                                    android:textSize="11.5sp" />
+
+                                <TextView
+                                    android:id="@+id/txtTreble"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="@font/jost"
+                                    android:includeFontPadding="false"
+                                    android:text="0%"
+                                    android:textColor="@color/text"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Stereo Width / Virtualizer -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_eq_panel"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Stereo Width · Virtualizer"
+                                android:textColor="@color/text"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/txtVirtualizer"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jost"
+                                android:text="0%"
+                                android:textColor="@color/text2"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+
+                        <com.pulset.app.HorizontalDspSlider
+                            android:id="@+id/seekVirtualizer"
+                            android:layout_width="match_parent"
+                            android:layout_height="34dp"
+                            android:layout_marginTop="6dp" />
+                    </LinearLayout>
+
+                    <!-- Left / Right Channel Balance -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_eq_panel"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Channel Balance"
+                                android:textColor="@color/text"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/txtBalance"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jost"
+                                android:text="Center"
+                                android:textColor="@color/text2"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+
+                        <com.pulset.app.HorizontalDspSlider
+                            android:id="@+id/seekBalance"
+                            android:layout_width="match_parent"
+                            android:layout_height="34dp"
+                            android:layout_marginTop="6dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Left"
+                                android:textColor="@color/text3"
+                                android:textSize="10sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Center"
+                                android:textColor="@color/text3"
+                                android:textSize="10sp" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="Right"
+                                android:textColor="@color/text3"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- TAB 3: Output & Dynamics -->
+                <LinearLayout
+                    android:id="@+id/eqPanelOutput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_eq_panel"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/jost"
+                                android:letterSpacing="0.08"
+                                android:text="LIMITER &amp; LOUDNESS GAIN"
+                                android:textColor="@color/text2"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/pillLimit"
+                                android:layout_width="wrap_content"
+                                android:layout_height="32dp"
+                                android:background="@drawable/bg_eq_pill"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:minWidth="68dp"
+                                android:paddingLeft="14dp"
+                                android:paddingRight="14dp"
+                                android:text="Limit"
+                                android:textColor="@color/text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/limitRack"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <com.pulset.app.Knob
+                                android:id="@+id/knobLoudness"
+                                android:layout_width="104dp"
+                                android:layout_height="104dp" />
+
+                            <TextView
+                                android:id="@+id/txtLoudness"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:fontFamily="@font/jost"
+                                android:text="0% · +0.0 dB"
+                                android:textColor="@color/text"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Live Output Headroom & Clipping Meter -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_eq_panel"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/jost"
+                                android:letterSpacing="0.08"
+                                android:text="OUTPUT HEADROOM"
+                                android:textColor="@color/text2"
+                                android:textSize="11sp" />
+
+                            <TextView
+                                android:id="@+id/txtHeadroom"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/jost"
+                                android:text="-3.0 dB · Clean"
+                                android:textColor="@color/text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <com.pulset.app.HeadroomMeterView
+                            android:id="@+id/eqHeadroomMeter"
+                            android:layout_width="match_parent"
+                            android:layout_height="18dp"
+                            android:layout_marginTop="10dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="-12 dB"
+                                android:textColor="@color/text3"
+                                android:textSize="10sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0 dB"
+                                android:textColor="@color/text3"
+                                android:textSize="10sp" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="end"
+                                android:text="+9 dB Clip"
+                                android:textColor="@color/text3"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- ReplayGain & Active Output Device -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_eq_panel"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/jost"
+                            android:letterSpacing="0.08"
+                            android:text="REPLAYGAIN"
+                            android:textColor="@color/text2"
+                            android:textSize="11sp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/pillRgOff"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_eq_pill"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:text="Off"
+                                android:textColor="@color/text"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/pillRgTrack"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_marginLeft="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_eq_pill"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:text="Track"
+                                android:textColor="@color/text"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/pillRgAlbum"
+                                android:layout_width="0dp"
+                                android:layout_height="34dp"
+                                android:layout_marginLeft="8dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_eq_pill"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:text="Album"
+                                android:textColor="@color/text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/outputDeviceBadge"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_eq_capsule"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingLeft="12dp"
+                            android:paddingTop="9dp"
+                            android:paddingRight="12dp"
+                            android:paddingBottom="9dp">
+
+                            <ImageView
+                                android:id="@+id/icOutputDevice"
+                                android:layout_width="18dp"
+                                android:layout_height="18dp"
+                                android:contentDescription="Active output device"
+                                android:src="@drawable/ic_speaker"
+                                android:tint="@color/text2" />
+
+                            <TextView
+                                android:id="@+id/txtOutputDevice"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="10dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/jost"
+                                android:maxLines="1"
+                                android:text="Phone speaker"
+                                android:textColor="@color/text"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </ViewFlipper>
+
+            <!-- Shared footer: Reset EQ pill + active DSP chain summary -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="6dp"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnResetEq"
+                    android:layout_width="wrap_content"
+                    android:layout_height="34dp"
+                    android:background="@drawable/bg_eq_pill"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:fontFamily="@font/jost"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:minWidth="86dp"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp"
+                    android:text="Reset EQ"
+                    android:textColor="@color/text"
+                    android:textSize="12.5sp" />
+
+                <TextView
+                    android:id="@+id/txtEqSummary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/jost"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:lineSpacingExtra="1dp"
+                    android:maxLines="2"
+                    android:text="Equ off · Graphic · Limiter off"
+                    android:textColor="@color/text2"
+                    android:textSize="10.5sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

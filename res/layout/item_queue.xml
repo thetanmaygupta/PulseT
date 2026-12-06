@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  One row of the Playing Next sheet.
+
+  Height is wrap_content around a 44dp thumbnail, which lands at 60dp with the
+  8dp vertical padding — one notch under item_track's 48dp cover, so more of the
+  queue is visible above the fold.
+
+  NO BUTTONS. The row is cover, title, artist and duration and nothing else.
+  An earlier build put up/down/remove in every row, which made the queue read as
+  a control panel: three targets per row across eight visible rows, twenty-four
+  glyphs competing with the titles they were meant to serve. Removal is now a
+  horizontal swipe and playback is a tap, so the row stays a row.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/qRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="60dp"
+    android:orientation="horizontal"
+    android:paddingLeft="2dp"
+    android:paddingTop="8dp"
+    android:paddingRight="2dp"
+    android:paddingBottom="8dp">
+
+    <!-- 44dp cover, 10dp corners -->
+    <FrameLayout
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_thumb_queue"
+        android:clipToOutline="true">
+
+        <ImageView
+            android:id="@+id/qThumb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/qThumbFallback"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="center"
+            android:contentDescription="No album art"
+            android:src="@drawable/ic_note"
+            android:tint="#6E6A76" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/qTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/jost"
+            android:maxLines="1"
+            android:textColor="@color/text"
+            android:textSize="13.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/qSub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/text2"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/qDur"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:textColor="@color/text3"
+        android:textSize="10.5sp" />
+</LinearLayout>

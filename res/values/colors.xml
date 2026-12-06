@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Concrete colours only.
+
+  Every entry here is a literal #AARRGGBB. None is an attribute reference.
+
+  That is a hard requirement, not a style preference. A theme attribute can
+  contain an attribute reference (the platform writes them as TypedValue type
+  0x2), and Activity.onApplyThemeResource resolves android:windowBackground,
+  android:statusBarColor and the rest with TypedArray.getColor(). getColor()
+  is a colour coercion, not an attribute resolver: handed a type-0x2 value it
+  throws
+
+      java.lang.UnsupportedOperationException:
+      Failed to resolve attribute at index 0
+
+  before onCreate() runs, so the app dies on launch with no stack of its own.
+
+  These are the DARK theme's values and they exist so that anything reading a
+  @color/ resource directly still gets a sane colour. The per-theme values live
+  in themes.xml; the palette that follows the theme at runtime comes from
+  ThemeManager, which reads the theme attributes declared in attrs.xml.
+-->
+<resources>
+
+    <!--
+      THE DARK OLED PALETTE — locked.
+
+      PulseT ships one theme now: a permanent dark OLED palette plus the user's
+      accent. There is no Light and no Glass any more (Round V item 3), so these
+      are not "the dark variant" of anything: they are the only surfaces the app
+      draws, and the theme attributes in themes.xml all point here.
+
+      Measured against pure black: #0B0B0E reads as black on an OLED panel
+      without being a hard #000000, #16161B separates a card from it at a glance,
+      and #1C1C22 is the one step lighter reserved for the floating dock and the
+      mini player so they read as being above the page.
+    -->
+    <color name="bg">#FF0B0B0E</color>          <!-- root -->
+    <!--
+      The tab/page canvas, one notch lighter than bg. Now Playing draws on the
+      OLED black; Equalizer, Library and Settings draw on this, so a card at
+      #16161B has somewhere to lift from. Both are fully opaque — nothing
+      behind a page can show through it.
+    -->
+    <color name="surface">#FF0E0E13</color>
+    <color name="card">#FF16161B</color>        <!-- cards, sheets -->
+    <color name="card2">#FF1C1C22</color>       <!-- raised: pills, toggles -->
+    <color name="dock">#FF1C1C22</color>        <!-- floating capsule + mini player -->
+    <color name="sheet">#FF16161B</color>       <!-- bottom sheet body -->
+    <color name="text">#FFF5F5F7</color>        <!-- primary text -->
+    <color name="text2">#FF8E8E9A</color>       <!-- secondary text -->
+    <color name="text3">#FF6E6E7A</color>       <!-- tertiary: captions only -->
+    <!-- Secondary transport glyphs (repeat, sleep): present, but a step back
+         from the white skip/play pair beside them. -->
+    <color name="text_skip">#FFC4C4D0</color>
+    <color name="text_artist">#FFD0D0D8</color> <!-- Now Playing artist line -->
+    <color name="on_accent">#FF0E0B0C</color>
+    <color name="subtle">#FF1C1C22</color>
+    <color name="stroke">#1AFFFFFF</color>        <!-- 1dp card border -->
+    <color name="dock_stroke">#26FFFFFF</color>   <!-- 1dp specular rim on dock + mini player -->
+
+    <!-- the same tokens for the other themes, as concrete resources -->
+    <color name="bg_light">#FFF5F6F8</color>
+    <color name="card_light">#FFFFFFFF</color>
+    <color name="card2_light">#FFEDEEF2</color>
+    <color name="text_light">#FF111114</color>
+    <color name="text2_light">#FF5A5A64</color>
+    <color name="text3_light">#FF8A8A94</color>
+    <color name="stroke_light">#12000000</color>
+
+    <!--
+      Glass is ~20% alpha on every surface: the theme exists so the blurred
+      cover reads through the UI, and the earlier 40%/45%/80% fills were
+      opaque enough to bury it. The rim went the other way, from 0x2A to
+      0x38, so a lighter pane still has a crisp edge to sit against.
+
+      The scrim that makes white text legible over a bright cover is bg_glass,
+      not the cards: it stays dark and relatively strong because it is the
+      layer everything else composites onto.
+    -->
+    <color name="bg_glass">#B3060608</color>
+    <color name="card_glass">#33181A20</color>
+    <color name="card2_glass">#33181A20</color>
+    <color name="text_glass">#FFFFFFFF</color>
+    <color name="text2_glass">#FFD6D3DA</color>
+    <color name="text3_glass">#FFB4B1B8</color>
+    <color name="stroke_glass">#38FFFFFF</color>
+    <color name="dock_glass">#33181A20</color>
+    <color name="sheet_glass">#33181A20</color>
+
+    <color name="dock_dark">#FF1C1C22</color>
+    <!--
+      80% graphite for the two floating bars only. These sit OVER scrolling
+      content, so they are the one place translucency is useful: a list row
+      glides under the capsule and stays just visible. Every page surface is
+      fully opaque, so nothing behind them is ever a blurred image.
+    -->
+    <color name="dock_frost">#CC1C1C22</color>
+    <color name="dock_frost_rim">#26FFFFFF</color>
+    <color name="dock_light">#FFFFFFFF</color>
+    <color name="sheet_dark">#FF16161B</color>
+    <color name="sheet_light">#FFF7F7FA</color>
+
+    <!--
+      Amber is the default accent and the fallback: used with no cover art, and
+      as the first-run pick. The palette itself is owned by AccentManager at
+      runtime; these entries exist so XML that reads @color/accent has a sane
+      value before any code runs.
+    -->
+    <color name="accent">#FFF5A623</color>
+    <color name="accent_strong">#FFE0921A</color>
+    <color name="accent_soft">#33F5A623</color>
+
+    <!-- fixed tile colours: they carry the artwork's hue, not the theme's -->
+    <color name="tile_pink">#F26FA0</color>
+    <color name="tile_green">#3FBF6F</color>
+    <color name="tile_orange">#FFA36C</color>
+    <color name="tile_purple">#A78BFA</color>
+    <color name="tile_blue">#4CC3F2</color>
+    <color name="tile_yellow">#F5C542</color>
+    <color name="tile_red">#FF6B6B</color>
+
+</resources>

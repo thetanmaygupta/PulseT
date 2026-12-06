@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Next: the mirror of ic_skip_prev, same 24 viewport and same compact box. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24"
+    android:tint="#FFFFFFFF">
+
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4.2,7.9 L4.2,16.1 A0.9,0.9 0 0,0 5.7,16.75 L11.4,12.65 A0.9,0.9 0 0,0 11.4,11.35 L5.7,7.25 A0.9,0.9 0 0,0 4.2,7.9 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12.6,7.9 L12.6,16.1 A0.9,0.9 0 0,0 14.1,16.75 L19.8,12.65 A0.9,0.9 0 0,0 19.8,11.35 L14.1,7.25 A0.9,0.9 0 0,0 12.6,7.9 Z" />
+</vector>

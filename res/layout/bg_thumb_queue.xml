@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 40dp queue cover well, 8dp corners: item_track's bg_thumb, one size down. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#201F24" />
+    <corners android:radius="8dp" />
+</shape>

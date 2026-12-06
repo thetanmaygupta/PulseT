@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Jost shipped as plain TTFs: the whole app inherits this family, so no
+         per-view fontFamily is needed and nothing is fetched at runtime. -->
+    <string name="jost_family" translatable="false">@font/jost</string>
+</resources>

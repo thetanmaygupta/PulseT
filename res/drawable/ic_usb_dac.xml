@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  USB-C dongle DAC, 20dp, 1.8dp stroke, rounded joins.
+
+  <h3>What this replaced</h3>
+  The previous mark was a tilted two-loop scribble: a stubby plug, an S-curved
+  "cable" arcing up and to the right, and a detached circle floating above the
+  body. At 20dp the arc and the circle merged into a shape that read as a key or
+  a pair of scissors, and it had no horizontal axis to speak of. It also sat
+  23/24ths of a unit high and 3 units right of centre in its viewport, so it rode
+  above the text baseline next to three glyphs that are all centred at 12,12.
+
+  <h3>What it is now</h3>
+  One horizontal silhouette on a single axis, left to right: the flat USB-C plug,
+  a short stem, the wider DAC housing, and the 3.5 mm socket as a ring on the
+  housing's right edge. A small bore inside the ring separates a SOCKET from a
+  second circle, which is what makes the right end read as a jack rather than as
+  decoration.
+
+  <h3>Geometry</h3>
+  The shape follows the brief's coordinates — plug x 2..6, stem x 6..8, housing
+  x 8..17 at y 6..14, jack ring x 17..21 — with two deliberate adjustments:
+    · +2.0 in y. The brief centres the housing on y=10, but the 24-unit viewport
+      centres on y=12, so the mark would have sat high. Measured after the shift,
+      the ink bbox centres on exactly (12,12), like the speaker, the Bluetooth
+      rune and the headphones.
+    · +0.5 in x. Ink spans 1.6..22.4 in viewport units once the 1.8 stroke is
+      counted on both ends; half a unit right puts that span's centre on 12 too.
+      That 0.4 overhang past the brief's x=2..22 box (0.33dp on a 20dp mark) is
+      left alone deliberately: the span is already centred on 12, and pulling it
+      in means rescaling five paths and their arc radii for a sub-pixel gain.
+
+  Colour is #FFFFFF and every path is unfilled — the volume-reactive glow in
+  MainActivity.applyVolumeGlow() owns the actual brightness (dim #555560 at 0% to
+  bold white at 100%) via a colour filter, so a tint here would only fight it.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- the USB-C plug: a slim flat connector, 4 units wide -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M3.50,9.80 L5.50,9.80 A1.00,1.00 0 0 1 6.50,10.80 L6.50,13.20 A1.00,1.00 0 0 1 5.50,14.20 L3.50,14.20 A1.00,1.00 0 0 1 2.50,13.20 L2.50,10.80 A1.00,1.00 0 0 1 3.50,9.80 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+
+    <!-- the cable stem -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M6.50,12.00 L8.50,12.00"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+
+    <!-- the DAC housing: the widest block, 9 x 8 units -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M10.90,8.00 L15.10,8.00 A2.40,2.40 0 0 1 17.50,10.40 L17.50,13.60 A2.40,2.40 0 0 1 15.10,16.00 L10.90,16.00 A2.40,2.40 0 0 1 8.50,13.60 L8.50,10.40 A2.40,2.40 0 0 1 10.90,8.00 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+
+    <!-- the 3.5 mm jack ring: the socket on the right edge -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M17.50,12.00 A2.00,2.00 0 1 1 21.50,12.00 A2.00,2.00 0 1 1 17.50,12.00 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+
+    <!-- the socket bore -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M19.22,12.00 A0.28,0.28 0 1 1 19.78,12.00 A0.28,0.28 0 1 1 19.22,12.00 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

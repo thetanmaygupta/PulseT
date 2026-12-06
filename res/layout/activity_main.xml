@@ -1,0 +1,1057 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <!--
+      No full-bleed artwork layer, and no scrim over one.
+
+      There used to be an @+id/bgArt ImageView here showing a 24px copy of the
+      cover stretched across the window, with a 55-97% black scrim on top of it.
+      It is gone: the only background now is the solid canvas, optionally tinted
+      by a GradientDrawable built from the extracted accent (see
+      MainActivity.applyBackgroundTint). Nothing is decoded, blurred or scaled
+      to paint the page behind the page.
+    -->
+
+    <!--
+      No horizontal padding on the column.
+
+      It used to carry 12dp, which combined with the dock's own 16dp margin to
+      put the capsule 28dp from the edge while the album art sat at 16dp — the
+      two edges the brief asks to line up. Every child that needs horizontal
+      breathing room now carries it itself, in 16dp to match the dock.
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingTop="0dp"
+        android:paddingBottom="8dp">
+
+        <!-- ==================== the two pages, in ONE slot ==================== -->
+        <!--
+          Both pages live in this FrameLayout and are crossfaded by toggling
+          visibility and alpha. They used to be direct children of the
+          vertical column, which forced swapPage() to call bringToFront() so
+          the incoming page drew above the outgoing one — and bringToFront()
+          on a LinearLayout reorders children instead of changing z-order, so
+          the page moved past the dock and the mini player and pinned the dock
+          to the top of the screen. Stacking the pages here keeps the column
+          order fixed forever: [pages][mini][dock].
+        -->
+        <FrameLayout
+            android:id="@+id/pageSlot"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+            <!--
+              Staging area. pageCover and pageQueue are inflated here so their
+              chrome stays in XML, then MainActivity adopts each into pageSlot
+              on first use (adoptCoverPage / adoptLibraryPage) and they are
+              removed from here. Nothing renders from this container itself.
+            -->
+            <FrameLayout
+                android:id="@+id/pageHost"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+            <!-- ============ PAGE: COVER ============ -->
+            <FrameLayout
+                android:id="@+id/pageCover"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!--
+                  16dp horizontal padding on the page's own column: the shell
+                  above no longer supplies it, and this is the measure the album
+                  art and the dock both align to.
+                -->
+                <LinearLayout
+                    android:id="@+id/pageCoverColumn"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:paddingLeft="16dp"
+                    android:paddingRight="16dp">
+
+                    <!--
+                      No header row.
+
+                      A floating 30dp ••• disc used to sit here, top-right, doing
+                      exactly what the ♥ and ••• buttons beside the title do.
+                      Removing it lets the cover start directly under the status
+                      bar, which is the whole point of an Apple Music-style
+                      player: the artwork is the first thing on the page.
+
+                      The status-bar inset is still applied to this column (see
+                      applyTopInset), so the cover clears the clock.
+                    -->
+                    <!--
+                      FIXED top gap: statusBarInset + 24dp.
+
+                      This used to be a weighted strut that ate every spare dp,
+                      which is what pushed the cover down and left the ~110dp
+                      void under the status bar. The slack now goes into four
+                      weighted struts BETWEEN the blocks below the artwork, so
+                      the space is distributed through the page instead of
+                      pooled in one hole at the top.
+
+                      The inset itself is applied at runtime by
+                      MainActivity.applyEdgeToEdge(), which writes
+                      statusBarInset + 8dp into this view's top padding — so the
+                      24dp declared here is the design gap on top of it.
+                    -->
+                    <Space
+                        android:id="@+id/npTopGap"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp" />
+
+                    <!--
+                      art: true 1:1 square, 18dp corners — THE CARD IS THE SQUARE.
+
+                      wrap_content, not 0dp + weight. A weighted child is handed
+                      an EXACTLY height, which forced this box to be taller than
+                      the square it draws; the box's own plate then painted the
+                      difference as a strip of #16161B inside the card, above or
+                      below the cover depending on how the child was placed. The
+                      weight lives on the strut above now, so this box is sized
+                      by its own measurement and the cover fills it exactly.
+
+                      SquareFrameLayout still measures square and still caps
+                      itself at the width and at whatever height the column has
+                      left, so a short screen shrinks the art instead of pushing
+                      the transport off the bottom.
+                    -->
+                    <com.pulset.app.SquareFrameLayout
+                        android:id="@+id/artWrapper"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:elevation="8dp">
+
+                        <!--
+                          The cover is handed a SQUARE by SquareFrameLayout
+                          (see onLayout there), and centerCrop fills it edge to
+                          edge: a 2:3 poster is cropped top and bottom rather
+                          than letterboxed, so the card never shows a bar of
+                          #16161B plate inside itself.
+                        -->
+                        <ImageView
+                            android:id="@+id/imgArt"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="top|start"
+                            android:background="@drawable/bg_art_placeholder"
+                            android:clipToOutline="true"
+                            android:contentDescription="Album art"
+                            android:scaleType="centerCrop" />
+
+                        <ImageView
+                            android:id="@+id/icArtFallback"
+                            android:layout_width="86dp"
+                            android:layout_height="86dp"
+                            android:layout_gravity="center"
+                            android:alpha="0.32"
+                            android:clipToOutline="true"
+                            android:src="@drawable/ic_logo_bars" />
+
+                        <TextView
+                            android:id="@+id/txtEmptyAction"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_pill_accent"
+                            android:fontFamily="@font/jost"
+                            android:paddingLeft="20dp"
+                            android:paddingTop="11dp"
+                            android:paddingRight="20dp"
+                            android:paddingBottom="11dp"
+                            android:text="Choose music"
+                            android:textColor="@color/on_accent"
+                            android:textSize="13sp"
+                            android:visibility="gone" />
+
+                        <FrameLayout
+                            android:id="@+id/lyricsPanel"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="#FF0B0B0E"
+                            android:clipToOutline="true"
+                            android:paddingLeft="14dp"
+                            android:paddingTop="12dp"
+                            android:paddingRight="14dp"
+                            android:paddingBottom="12dp"
+                            android:visibility="gone">
+
+                            <ScrollView
+                                android:id="@+id/lyricsScroll"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:clipToPadding="false"
+                                android:fadingEdgeLength="24dp"
+                                android:overScrollMode="never"
+                                android:requiresFadingEdge="vertical"
+                                android:scrollbars="none">
+
+                                <LinearLayout
+                                    android:id="@+id/lyricsLines"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:paddingTop="12dp"
+                                    android:paddingBottom="32dp" />
+                            </ScrollView>
+
+                            <TextView
+                                android:id="@+id/lyricsStatus"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:paddingLeft="16dp"
+                                android:paddingRight="16dp"
+                                android:text="Loading lyrics\u2026"
+                                android:textColor="#FF8E8E98"
+                                android:textSize="14sp"
+                                android:visibility="gone" />
+                        </FrameLayout>
+                    </com.pulset.app.SquareFrameLayout>
+
+
+                    <!-- ===== fixed 20dp: art → title row =====
+                         Fixed, not weighted. The brief asks for a specific gap
+                         here; the remaining slack is divided between the other
+                         three struts below. -->
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp" />
+
+                    <!--
+                      Title block, with ♥ and ••• inline to its right.
+
+                      Both buttons are 36dp circles on #22FFFFFF. They sit in a
+                      fixed-width column of their own, and the text column beside
+                      them carries 12dp of end margin, so a marquee that runs
+                      forever stops 12dp short of the icons instead of sliding
+                      underneath them.
+
+                      The old row put a single 46dp ♥ far right and left ••• up in
+                      the header; putting the two options where the user is
+                      already looking is what "Apple Music-style" means here.
+                    -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txtTitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="marquee"
+                                android:fontFamily="sans-serif"
+                                android:marqueeRepeatLimit="marquee_forever"
+                                android:scrollHorizontally="true"
+                                android:includeFontPadding="false"
+                                android:gravity="start"
+                                android:paddingLeft="0dp"
+                                android:paddingStart="0dp"
+                                android:singleLine="true"
+                                android:text="Nothing playing"
+                                android:textColor="@color/text"
+                                android:textSize="22sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/txtArtist"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:ellipsize="marquee"
+                                android:fontFamily="sans-serif-medium"
+                                android:marqueeRepeatLimit="marquee_forever"
+                                android:scrollHorizontally="true"
+                                android:includeFontPadding="false"
+                                android:gravity="start"
+                                android:paddingLeft="0dp"
+                                android:paddingStart="0dp"
+                                android:singleLine="true"
+                                android:text="Pick a song to begin"
+                                android:textColor="@color/text_artist"
+                                android:textSize="15sp" />
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnLike"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_circle_22"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:id="@+id/imgLike"
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Like"
+                                android:src="@drawable/ic_heart"
+                                android:tint="@color/text" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnArtMore"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_marginLeft="8dp"
+                            android:background="@drawable/bg_circle_22"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Track menu"
+                                android:src="@drawable/ic_more_horiz"
+                                android:tint="@color/text" />
+                        </FrameLayout>
+
+                        <FrameLayout
+                            android:id="@+id/btnLyrics"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_marginLeft="8dp"
+                            android:background="@drawable/bg_circle_22"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:id="@+id/imgLyrics"
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Lyrics"
+                                android:src="@drawable/ic_lyrics"
+                                android:tint="@color/text" />
+                        </FrameLayout>
+                    </LinearLayout>
+
+                    <!--
+                      The album subtitle spans the full width below the title +
+                      heart/overflow row so long soundtrack names don't truncate
+                      prematurely at the heart button's left edge.
+                    -->
+                    <TextView
+                        android:id="@+id/txtAlbum"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:ellipsize="end"
+                        android:fontFamily="sans-serif-medium"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:textColor="#FFB8B8C4"
+                        android:textSize="14sp" />
+                    <!--
+                      Progress, then the codec pill, then the output line.
+
+                      The scrubber was already here; what changed is that the two
+                      timestamps and the lossless pill now share one row. The pill
+                      used to sit under the timestamps on its own line, which
+                      pushed the output caption down and left a ragged right edge
+                      where the remaining time floated alone.
+                    -->
+                    <!-- slack #2 of three: between the full-width album line
+                         and the scrubber — tightened so the scrubber stays
+                         connected to the metadata block -->
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1.2" />
+
+                    <com.pulset.app.WaveView
+                        android:id="@+id/wave"
+                        android:layout_width="match_parent"
+                        android:layout_height="34dp"
+                        android:layout_marginTop="2dp"
+                        android:contentDescription="Seek bar" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp">
+
+                        <TextView
+                            android:id="@+id/txtElapsed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="start|center_vertical"
+                            android:fontFamily="sans-serif-medium"
+                            android:includeFontPadding="false"
+                            android:minWidth="42dp"
+                            android:text="0:00"
+                            android:textColor="@color/text_artist"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/txtQuality"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal|center_vertical"
+                            android:background="@drawable/bg_spec_pill"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/jost"
+                            android:gravity="center"
+                            android:letterSpacing="0.04"
+                            android:maxLines="1"
+                            android:paddingLeft="12dp"
+                            android:paddingTop="4dp"
+                            android:paddingRight="12dp"
+                            android:paddingBottom="4dp"
+                            android:singleLine="true"
+                            android:text="\u2014"
+                            android:textColor="#FFFFFF"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtRemain"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end|center_vertical"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="end"
+                            android:includeFontPadding="false"
+                            android:minWidth="42dp"
+                            android:text="-0:00"
+                            android:textColor="@color/text_artist"
+                            android:textSize="12sp" />
+                    </FrameLayout>
+
+                    <!-- output device: icon + text size to their content and the
+                         whole group is centred under the codec line -->
+                    <!-- 8dp above: the pill and this line used to touch, which
+                         made "FLAC · … KBPS" and "Phone speaker · …" read as one
+                         wrapped paragraph instead of a badge over a caption. -->
+                    <!--
+                      Slack #3 of three. The three remaining slacks are not equal:
+                      this one, between the codec pill and the output row, is the
+                      smallest share (0.8) because those two lines read as one
+                      block of metadata, and the one above the waveform (1.2) is
+                      the largest because that is the pause the eye needs between
+                      the title block and the scrubber.
+                    -->
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="0.8" />
+
+                    <LinearLayout
+                        android:id="@+id/outputRow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="0dp"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        android:paddingLeft="16dp"
+                        android:paddingRight="16dp">
+
+                        <!--
+                          16dp, not 13dp: the glow is a shadow layer drawn
+                          OUTSIDE the glyph's bounds, and at 13dp in a 13dp box
+                          every pixel of the halo was clipped away. The extra
+                          3dp is the room the halo needs, and the icon is still
+                          smaller than the 13sp bold line beside it.
+                          No static tint: applyVolumeGlow() drives the colour
+                          from the live volume, so a tint here would only fight
+                          it (setColorFilter wins, but keeping both is a trap).
+                        -->
+                        <ImageView
+                            android:id="@+id/imgOutput"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="Output device"
+                            android:src="@drawable/ic_speaker" />
+
+                        <!--
+                          "Phone speaker · Speaker · 57%". Promoted to 13sp bold
+                          #D0D0D8: it is the one line that answers "where is the
+                          sound going", and at 10.5sp tertiary grey it was the
+                          least readable thing on the screen.
+                        -->
+                        <TextView
+                            android:id="@+id/txtOutput"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="8dp"
+                            android:ellipsize="middle"
+                            android:fontFamily="sans-serif"
+                            android:maxWidth="300dp"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:textColor="@color/text_artist"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                        <!--
+                          ellipsize="middle", not "end".
+
+                          The line is "JadeAudio JA11 · 48 kHz · USB DAC · 48%".
+                          With "end" a long product name pushes the volume off
+                          the right edge and the string ends up reading
+                          "JadeAudio JA11 · USB audio · 48..." — the one figure
+                          that changes while you are looking at it is the one
+                          thing guaranteed to be cut. Middle keeps the device
+                          name's head and the trailing route + volume, and
+                          loses only the middle of a long name.
+                        -->
+                    </LinearLayout>
+                    <!--
+                      Transport: Queue · ‹‹ · ▶ · ›› · Repeat — five buttons, evenly
+                      spaced, symmetric about Play.
+
+                      WHAT CHANGED AND WHY. The previous row was
+                      [repeat][spacer][‹‹][▶][››][spacer][balance][sleep]. Adding the
+                      queue button to that arrangement needed a 46dp spacer to keep
+                      the trio centred, which is a fix rather than a design: two
+                      controls on the left, one on the right, plus a blank rect
+                      pretending to be a fourth so the arithmetic worked out. It
+                      still read as lopsided because it WAS lopsided — the visual
+                      mass was 92dp | 180dp | 92dp with empty gutters either side of
+                      the centre cluster.
+
+                      This row is five slots of equal weight. Each control is
+                      centred in its own slot, so the gaps between them are equal
+                      by construction and nothing has to be padded into place:
+
+                          Queue   Previous   Play/Pause   Next   Repeat
+
+                      Sleep moved off the row (it is in the Playing Next sheet
+                      header, where it sits beside Shuffle and Repeat as the other
+                      "what happens next" flags) and Shuffle was always in Track
+                      Options and now in the Playing Next header too. Neither is
+                      lost; both are now with their siblings instead of being the
+                      odd glyph in a transport row.
+
+                      Glyph sizes still descend toward the edges — 34dp play, 28dp
+                      skips, 22dp queue/repeat — which keeps Play dominant without
+                      giving the outer buttons a smaller touch target. The hit boxes
+                      stay 46-56dp; only the ink shrinks.
+                    -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="0dp"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- far left: Playing Next + Sleep Timer -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="start|center_vertical"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:id="@+id/btnQueue"
+                                android:layout_width="40dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_ripple_circle"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    android:id="@+id/imgQueue"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="Playing next"
+                                    android:src="@drawable/ic_queue"
+                                    android:tint="@color/text_skip" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnSleep"
+                                android:layout_width="40dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_ripple_circle"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    android:id="@+id/imgSleep"
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="Sleep timer"
+                                    android:src="@drawable/ic_sleep_moon"
+                                    android:tint="@color/text_skip" />
+                            </FrameLayout>
+                        </LinearLayout>
+
+                        <!-- inner left: previous -->
+                        <FrameLayout
+                            android:id="@+id/btnPrev"
+                            android:layout_width="52dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_ripple_circle"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:id="@+id/imgPrev"
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Previous"
+                                android:src="@drawable/ic_skip_prev"
+                                android:tint="@color/text" />
+                        </FrameLayout>
+
+                        <!-- centre: play / pause -->
+                        <FrameLayout
+                            android:id="@+id/btnPlay"
+                            android:layout_width="68dp"
+                            android:layout_height="68dp"
+                            android:background="@drawable/bg_ripple_circle"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <FrameLayout
+                                android:id="@+id/playCircle"
+                                android:layout_width="60dp"
+                                android:layout_height="60dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/bg_circle_accent">
+
+                                <ImageView
+                                    android:id="@+id/imgPlay"
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="Play or pause"
+                                    android:src="@drawable/ic_play"
+                                    android:tint="#FF0B0B0E" />
+                            </FrameLayout>
+                        </FrameLayout>
+
+                        <!-- inner right: next -->
+                        <FrameLayout
+                            android:id="@+id/btnNext"
+                            android:layout_width="52dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_ripple_circle"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:id="@+id/imgNext"
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Next"
+                                android:src="@drawable/ic_skip_next"
+                                android:tint="@color/text" />
+                        </FrameLayout>
+
+                        <!-- far right: shuffle + repeat -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="end|center_vertical"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:id="@+id/btnShuffle"
+                                android:layout_width="40dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_ripple_circle"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    android:id="@+id/imgShuffle"
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="Shuffle"
+                                    android:src="@drawable/ic_shuffle"
+                                    android:tint="@color/text_skip" />
+                            </FrameLayout>
+
+                            <FrameLayout
+                                android:id="@+id/btnRepeat"
+                                android:layout_width="40dp"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_ripple_circle"
+                                android:clickable="true"
+                                android:focusable="true">
+
+                                <ImageView
+                                    android:id="@+id/imgRepeat"
+                                    android:layout_width="22dp"
+                                    android:layout_height="22dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="Repeat"
+                                    android:src="@drawable/ic_repeat"
+                                    android:tint="@color/text_skip" />
+                            </FrameLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- fixed 15dp breathing room between the 62dp Play/Pause
+                         circle and the bottom navigation capsule -->
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="15dp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- ============ PAGE: LIBRARY ============ -->
+            <!-- Library: opaque #0E0E13 canvas, so no capsule fill or page
+                 beneath it can bleed through the list. -->
+            <LinearLayout
+                android:id="@+id/pageQueue"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/surface"
+                android:orientation="vertical"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:visibility="gone">
+
+                <!-- the status-bar inset is applied to this row at runtime -->
+                <TextView
+                    android:id="@+id/libraryTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="6dp"
+                    android:fontFamily="sans-serif"
+                    android:text="Library"
+                    android:textColor="@color/text"
+                    android:textSize="25sp"
+                    android:textStyle="bold" />
+
+                <FrameLayout
+                    android:id="@+id/libraryModeSwitcherSlot"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" />
+
+                <LinearLayout
+                    android:id="@+id/libraryLocalBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/navAll"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_nav_tile"
+                        android:gravity="center"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="8dp"
+                        android:text="All songs"
+                        android:textColor="@color/text"
+                        android:textSize="11.5sp" />
+
+                    <TextView
+                        android:id="@+id/navAlbums"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="2.5dp"
+                        android:layout_marginRight="2.5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_nav_tile"
+                        android:gravity="center"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="8dp"
+                        android:text="Albums"
+                        android:textColor="@color/text"
+                        android:textSize="11.5sp" />
+
+                    <TextView
+                        android:id="@+id/navArtists"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="2.5dp"
+                        android:layout_marginRight="2.5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_nav_tile"
+                        android:gravity="center"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="8dp"
+                        android:text="Artists"
+                        android:textColor="@color/text"
+                        android:textSize="11.5sp" />
+
+                    <TextView
+                        android:id="@+id/navPlaylists"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="2.5dp"
+                        android:layout_marginRight="2.5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_nav_tile"
+                        android:gravity="center"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="8dp"
+                        android:text="Playlists"
+                        android:textColor="@color/text"
+                        android:textSize="11.5sp" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="9dp"
+                    android:background="@drawable/bg_search"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="13dp"
+                    android:paddingRight="6dp">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="Search"
+                        android:src="@drawable/ic_search"
+                        android:tint="@color/text3" />
+
+                    <EditText
+                        android:id="@+id/edtSearch"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="9dp"
+                        android:layout_weight="1"
+                        android:background="@null"
+                        android:hint="Search title or artist"
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:maxLines="1"
+                        android:textColor="@color/text"
+                        android:textColorHint="@color/text3"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btnClearSearch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="8dp"
+                        android:text="Clear"
+                        android:textColor="@color/accent"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!--
+                  clipToPadding=false with a runtime tail.
+
+                  There used to be 136dp of declared bottom padding here, for the
+                  same wrong reason as the browse lists: to clear two bars that
+                  float over the list. They do not — pageSlot, miniDock and
+                  bottomNav are siblings in one column, so the list is already
+                  measured to end above them. The padding was reserved out of the
+                  shortened list and left a band of empty canvas under the last
+                  row. MainActivity.applyLibraryTail() writes clearance + 16dp.
+
+                  The list still carries the top inset at runtime, so "Library",
+                  the filter pills and the search field stay pinned below the
+                  status bar.
+                -->
+                <ListView
+                    android:id="@+id/listTracks"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_weight="1"
+                    android:animationCache="false"
+                    android:clipToPadding="false"
+                    android:divider="@null"
+                    android:dividerHeight="0dp"
+                    android:paddingBottom="@dimen/browse_tail"
+                    android:scrollingCache="false"
+                    android:scrollbars="none" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:id="@+id/libraryOnlineSlot"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- ============ mini player (browsing pages) ============ -->
+            <!-- One shared definition: res/layout/mini_player.xml. The 7dp top
+                 margin is what separates it from the list above; the padding on the
+                 list (84dp) is what keeps the last row clear of it. -->
+        </FrameLayout>
+</FrameLayout>
+
+        <!--
+          The mini player's own margins are load-bearing, so it needs a wrapper.
+          mini_player.xml is a <merge>, and Android discards every layout_*
+          attribute on an <include> whose target is a merge (there is no root
+          view to apply them to). This card therefore used to sit flush against
+          the dock with no 7dp gap, which is what made the two bars read as one
+          squashed block on the Library page.
+        -->
+        <!--
+          16dp side margins put the capsule on the same optical column as the
+          dock below it. The 8dp top margin is the gap the brief asks for: the
+          dock already carries an 8dp top margin, so the two together give the
+          card a visible 8dp of air above it, and NOT a flush stack.
+        -->
+        <FrameLayout
+            android:id="@+id/miniDock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="4dp">
+
+            <include
+                layout="@layout/mini_player"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </FrameLayout>
+
+        <!-- ============ floating navigation capsule ============ -->
+        <!--
+          16dp side margins and an 8dp lift off the bottom edge turn the old
+          full-width bar into a docked pill. The inset for the system gesture
+          area is added at runtime (see applyEdgeToEdge), on top of the 8dp —
+          the margin here is design breathing room, not clearance.
+        -->
+        <LinearLayout
+            android:id="@+id/bottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_nav_capsule"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <FrameLayout
+                android:id="@+id/tabCover"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/icTabCover"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Now Playing"
+                    android:src="@drawable/ic_nav_now_playing"
+                    android:tint="@color/text2" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/tabEq"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/icTabEq"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Equalizer"
+                    android:src="@drawable/ic_eq"
+                    android:tint="@color/text2" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/tabQueue"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/icTabQueue"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Library"
+                    android:src="@drawable/ic_nav_library"
+                    android:tint="@color/text2" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/tabSettings"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/icTabSettings"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Settings"
+                    android:src="@drawable/ic_menu_nav"
+                    android:tint="@color/text2" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/webAudioHost"
+        android:layout_width="2dp"
+        android:layout_height="2dp"
+        android:layout_gravity="top|start"
+        android:alpha="0.01"
+        android:clickable="false"
+        android:focusable="false" />
+</FrameLayout>

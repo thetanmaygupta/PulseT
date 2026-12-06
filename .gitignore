@@ -1,0 +1,12 @@
+*.apk
+*.idsig
+*.jks
+*.keystore
+build/
+out/
+.DS_Store
+local.properties
+*.local.properties
+catalog-provider.local.json
+provider-config.json
+*.local.json

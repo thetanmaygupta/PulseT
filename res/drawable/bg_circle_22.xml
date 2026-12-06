@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The 36dp circles beside the title: ♥ and •••.
+
+  13% white (#22FFFFFF) with no border. These sit on the OLED canvas right under
+  the cover, so the fill is carrying "this is a button" and nothing else — a rim
+  here would read as a second, smaller artwork frame.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="#22FFFFFF" />
+</shape>

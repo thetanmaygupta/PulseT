@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- quiet codec pill: reads as a label, never competes with the title -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#1F1E23" />
+    <corners android:radius="5dp" />
+    <stroke android:width="0.7dp" android:color="#2C2A31" />
+</shape>

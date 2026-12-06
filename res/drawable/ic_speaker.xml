@@ -1,0 +1,36 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp" android:height="20dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+
+    <!--
+      Speaker at 2.2dp stroke.
+
+      This was a solid filled glyph. At 16dp it survived, but the brief asks for
+      all three route marks to be stroked outlines of the same weight — and a
+      filled speaker next to a 2.2dp Bluetooth rune and a 2.2dp USB dongle read
+      as two different icon families in one line of text. The cone is a closed
+      path; the two arcs are the sound waves, drawn as arc segments so they keep
+      a constant stroke weight instead of tapering like the old filled shape.
+    -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M4,10 L7,10 L11,6 L11,18 L7,14 L4,14 Z" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M14.5,9.2 A4,4 0 0,1 14.5,14.8" />
+
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M17.5,6.4 A8,8 0 0,1 17.5,17.6" />
+</vector>

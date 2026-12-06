@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Music-note-for-a-folder badge, stroked to match ic_badge_bell.
+
+  The old mark here was a filled folder glyph tinted nearly black on an orange
+  chip. That chip is gone, so the mark has to carry its own weight as an
+  outline: a note on a staff reads as "your music" where a folder reads as a
+  file browser, and this row is about granting access to audio, not choosing a
+  directory.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- the beam: two note heads joined by a stem pair -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M9.4,16.6 L9.4,7.4 L18.6,5.6 L18.6,14.8"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+
+    <!-- the two note heads -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M7.0,16.6 C7.0,17.9 8.1,19.0 9.4,19.0 C10.7,19.0 11.8,17.9 11.8,16.6 C11.8,15.3 10.7,14.2 9.4,14.2 C8.1,14.2 7.0,15.3 7.0,16.6 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M16.2,14.8 C16.2,16.1 17.3,17.2 18.6,17.2 C19.9,17.2 21.0,16.1 21.0,14.8 C21.0,13.5 19.9,12.4 18.6,12.4 C17.3,12.4 16.2,13.5 16.2,14.8 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

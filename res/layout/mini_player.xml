@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The floating mini-player capsule.
+
+  One definition, shared by Library and the Equalizer inside activity_main and by
+  every BrowsePage screen (Albums, Artists, Playlists and the three detail
+  screens). It is a <merge> so the caller decides where it sits.
+
+  ── THE CARD ─────────────────────────────────────────────────────────────
+  A single body, not two stacked bands. The previous version split into a 56dp
+  content row plus a 12dp scrubber band with the top band owning the top corners
+  and the bottom band the bottom ones, which worked but meant two drawables and
+  a seam at 56dp. This is one rounded rect: #CC1C1C22 with a 1dp #26FFFFFF rim,
+  the same frosted material as the dock capsule below it.
+
+  ── THE LAYOUT ───────────────────────────────────────────────────────────
+      row 1   38dp thumb · title/subtitle · ‹‹ ▶ ››   (borderless, white)
+      row 2   10sp elapsed · 3dp accent bar · 10sp remaining
+
+  No thumb knob on the bar. A SeekBar with a circular thumb reads as a slider
+  control; a plain 3dp line reads as a progress readout, which is what this is.
+  The bar is still draggable — the touch target is the row, not the line.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:id="@+id/miniCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_mini_capsule"
+        android:orientation="vertical"
+        android:paddingLeft="8dp"
+        android:paddingTop="8dp"
+        android:paddingRight="6dp"
+        android:paddingBottom="7dp">
+
+        <!-- ── row 1: thumb · text · transport ────────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/miniThumb"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_thumb"
+                android:clipToOutline="true"
+                android:contentDescription="Now playing"
+                android:scaleType="centerCrop" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/miniTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="marquee"
+                    android:fontFamily="sans-serif"
+                    android:includeFontPadding="false"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:scrollHorizontally="true"
+                    android:singleLine="true"
+                    android:textColor="@color/text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/miniFormat"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:singleLine="true"
+                    android:textColor="#FF9A9AA4"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!--
+              Borderless transport. 40dp hit targets, 20dp glyphs, no discs:
+              the capsule is already a card, so a second circle inside it would
+              be a box in a box.
+            -->
+            <FrameLayout
+                android:id="@+id/miniPrevBtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_ripple_circle"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Previous"
+                    android:src="@drawable/ic_skip_prev"
+                    android:tint="@color/text" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/miniPlayBtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_ripple_circle"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:id="@+id/miniPlay"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Play or pause"
+                    android:src="@drawable/ic_play"
+                    android:tint="@color/text" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/miniNextBtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_ripple_circle"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Next"
+                    android:src="@drawable/ic_skip_next"
+                    android:tint="@color/text" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- ── row 2: elapsed · 3dp bar · remaining ───────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/miniElapsed"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:includeFontPadding="false"
+                android:minWidth="34dp"
+                android:text="0:00"
+                android:textColor="#FF9A9AA4"
+                android:textSize="10sp" />
+
+            <!--
+              The progress line: drawn, not a SeekBar.
+
+              Round Y made this a ProgressBar on the theory that a thumbless bar
+              does not advertise a drag — and the bar stopped being draggable,
+              which lost a gesture people use. Round Z restored the drag with a
+              SeekBar wearing android:thumb="@null"; Round AC took the last step
+              and made it a drawn View, because a SeekBar's track is a
+              LayerDrawable whose fill layer only animates if it carries the
+              framework's own android.R.id.progress id — the widget's appearance
+              was hostage to ProgressBar's internals.
+
+              MiniProgressView draws a 3.5dp rounded track and a 3.5dp accent
+              fill in onDraw and implements the scrub itself: down and move
+              follow the finger, up commits one seekTo. 24dp of height is the
+              touch target; a 3.5dp-tall hit area would be unhittable, and the
+              eye reads the line, not the target.
+            -->
+            <com.pulset.app.MiniProgressView
+                android:id="@+id/miniSeek"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginLeft="6dp"
+                android:layout_marginRight="6dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/miniRemain"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="end"
+                android:includeFontPadding="false"
+                android:minWidth="34dp"
+                android:text="-0:00"
+                android:textColor="#FF9A9AA4"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </LinearLayout>
+</merge>

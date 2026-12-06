@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Notification bell, stroked.
+
+  Page 3's feature icons are outline vectors that carry the accent tint
+  themselves; this and ic_badge_music are drawn to the same spec — an 18dp
+  glyph on a 24 viewport with a 1.8dp stroke and round joins — so page 2's two
+  permission rows read as the same icon family rather than as two filled marks
+  dropped in from elsewhere.
+
+  Stroke, not fill: a filled bell on a 16% tint reads as a solid blob at this
+  size, and at 18dp the bell's own silhouette is thin enough that the outline is
+  what you actually see.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="18dp"
+    android:height="18dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- the bell body: a dome with a flared skirt -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M12,3.2 C8.9,3.2 6.4,5.7 6.4,8.8 L6.4,12.4 C6.4,13.4 6.0,14.4 5.3,15.2 L4.6,16.0 L19.4,16.0 L18.7,15.2 C18.0,14.4 17.6,13.4 17.6,12.4 L17.6,8.8 C17.6,5.7 15.1,3.2 12,3.2 Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+
+    <!-- the clapper: a small arc under the skirt -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M10.2,18.0 C10.4,19.1 11.1,19.8 12,19.8 C12.9,19.8 13.6,19.1 13.8,18.0"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

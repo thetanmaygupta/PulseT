@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Theme attributes. Every surface colour in PulseT comes from one of these, so
+  a theme is defined once (in themes.xml) and consumed identically by layouts,
+  drawables and code.
+
+  ?attr/colorBg        the page behind everything
+  ?attr/colorCard      a normal surface: settings rows, list rows, sheet body
+  ?attr/colorCard2     the raised surface: pills, toggles, the active tab
+  ?attr/colorText      primary text
+  ?attr/colorText2     secondary text
+  ?attr/colorText3     tertiary text, captions
+  ?attr/colorOnAccent  glyph colour drawn on top of an accent fill
+  ?attr/colorStroke    hairline dividers and card borders
+  ?attr/colorDock      the floating bottom dock's fill
+  ?attr/colorSheet     the bottom sheet's own surface (must stay near-opaque)
+-->
+<resources>
+
+    <attr name="colorBg" format="color" />
+    <attr name="colorCard" format="color" />
+    <attr name="colorCard2" format="color" />
+    <attr name="colorText" format="color" />
+    <attr name="colorText2" format="color" />
+    <attr name="colorText3" format="color" />
+    <attr name="colorOnAccent" format="color" />
+    <attr name="colorStroke" format="color" />
+    <attr name="colorDock" format="color" />
+    <attr name="colorSheet" format="color" />
+    <!-- aliases used by the profile cards; same values as colorText2/colorStroke -->
+    <attr name="colorSubtext" format="color" />
+    <attr name="colorBorder" format="color" />
+
+    <!-- true when the theme draws translucent surfaces (Glass) -->
+    <attr name="isGlass" format="boolean" />
+    <!-- true when the theme is light: drives system-bar icon polarity -->
+    <attr name="isLightTheme" format="boolean" />
+
+</resources>

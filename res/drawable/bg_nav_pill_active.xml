@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The active tab's highlight.
+
+  Symmetric inset, on purpose. This used to be insetLeft/Right = 6dp with
+  insetTop/Bottom = 0, so the pill was 12dp narrower than its slot but exactly
+  as tall as the capsule's inner height. That is the asymmetry: the gap to the
+  outer rim was 6dp at the sides and 0dp top and bottom, so on the first and
+  last tabs the pill looked glued to the capsule's curve while the middle tabs
+  floated. It also made the four tabs look subtly different widths of highlight.
+
+  4dp on all four sides matches the 4dp inner padding on the capsule container,
+  so every pill hugs its slot identically and sits the same distance from the
+  outer rim whichever tab is active.
+
+  The colour is replaced at runtime with the live accent (see
+  MainActivity.selectTabState); this fill is only the pre-paint fallback.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="4dp"
+    android:insetRight="4dp"
+    android:insetTop="4dp"
+    android:insetBottom="4dp">
+    <shape android:shape="rectangle">
+        <corners android:radius="999dp" />
+        <solid android:color="#26F5A623" />
+    </shape>
+</inset>
